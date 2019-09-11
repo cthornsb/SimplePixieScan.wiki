@@ -60,22 +60,7 @@ and so forth. Once CMake has successfully generated the makefile, simply type
 make install
 ```
 
-to compile and install. Experimental/unstable beta versions of 
-the simulation code may be found on the development branch
-
-```bash
-git checkout dev
-cd build
-make install
-```
-
-To switch back to the master release,
-
-```bash
-git checkout master
-cd build
-make install
-```
+to compile and install
 
 ## Installing the Module File
 
@@ -112,7 +97,7 @@ module load simpleScan
 
 ## Updating the Source Code
 
-In the ./SimpleScan/ directory type
+In the SimpleScan/ directory type
 
 ```bash
 git pull
