@@ -27,6 +27,9 @@ SimpleScan operates on input data events on a channel-by-channel basis. Detector
 * How to [install SimpleScan](https://github.com/cthornsb/SimplePixieScan/wiki/Installation)
 * How to [run the scan](https://github.com/cthornsb/SimplePixieScan/wiki/Getting-Started)
 
+* SimpleScan includes online diagnostic histograms which may be viewed in real time. For more information, see
+  [Running the scan in online analysis mode](https://github.com/cthornsb/SimplePixieScan/wiki/Online-Mode)
+
 ## Advanced
 
 * SimpleScan can attach to Poll2's shared memory (SHM) output for online analysis
