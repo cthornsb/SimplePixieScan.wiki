@@ -5,7 +5,9 @@
 Last updated: September 12, 2019
 
 SimpleScan has the ability to process incoming data in real-time (referred to as *online*)
-in addition to processing existing data files (*offline*).
+in addition to processing existing data files (*offline*). Online mode may also be used in
+conjunction with [shared-memory mode](https://github.com/cthornsb/SimplePixieScan/wiki/Shared-Memory)
+in order to view detector data in real-time.
 
 **NOTE:** Online mode requires ncurses to be installed and for you to have built simpleScan
 with the `-DUSE_NCURSES` option enabled.
