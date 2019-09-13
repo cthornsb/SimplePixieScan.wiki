@@ -253,18 +253,18 @@ Scanner: Total data time is 149356
 Some of this information is extraneous but there are some important values as well. Some of the important fields
 are discussed below.
 
-* Scanner: Found 2.6081e+06 total events
+* **Scanner: Found 2.6081e+06 total events**
 	* The total number of ALL events, including untriggered events and events from channels not included in the map file.
 	* This number should be equal to the number of entries in the chanCounts diagnostic histogram `root [1] chanCounts->GetEntries()`.
-* Scanner: Writing 274342 processed data entries to root file
+* **Scanner: Writing 274342 processed data entries to root file**
 	* The number of events which were written to the output TTree. Basically the number of raw events which were constructed.
 	* This number should correspond to the number of start events which were detected.
-* Scanner: Found 560162 events
+* **Scanner: Found 560162 events**
 	* The total number of good (map-validated) events.
-* Scanner: Found 285820 start events
+* **Scanner: Found 285820 start events**
 	* The total number of good start events. Typically, this number should correspond to the number of events which were written to the output TTree.
 	* If more than one start was defined in the map, or if the frequency of start signal is very high, these two values may differ.
-* Scanner: Total data time is 149356
+* **Scanner: Total data time is 149356**
 	* The difference in time between the first and last event timestamps in the input file. 
 	* This value is given in seconds and should correspond to the physical wall-clock time (i.e. the Poll2 acquisition time) for the file.
 

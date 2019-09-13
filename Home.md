@@ -25,6 +25,7 @@ SimpleScan operates on input data events on a channel-by-channel basis. Detector
 ## Getting Started
 
 * How to [install SimpleScan](https://github.com/cthornsb/SimplePixieScan/wiki/Installation)
+* How to [run the scan](https://github.com/cthornsb/SimplePixieScan/wiki/Getting-Started)
 
 ## Advanced
 
