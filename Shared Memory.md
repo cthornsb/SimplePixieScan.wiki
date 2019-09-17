@@ -32,12 +32,11 @@ errors related to sanity checks on the input data (e.g. **Slot Read Errors** and
 competing for access to the same socket. This could result in the acquisition computer freezing and 
 needing to be hard-restarted (obviously bad).
 
-When running in shared-memory mode, the Poll2 polling-threshold should be kept low (*\< \5%*). This 
+When running in shared-memory mode, the Poll2 polling-threshold should be kept low (*\< 5%*). This 
 reduces the amount of data which Poll2 writes to the socket at any given time and, thus, helps 
-simpleScan keep up. Many events will be missed by simpleScan because Poll2 is writting to the socket 
-more frequently, but this is usually not an issue when running an online analysis.
+simpleScan keep up.
 
-The polling-threshold should be set back to a more reasonable value (*> 10*) when switching to data-recording
+The polling-threshold should be set back to a more reasonable value (*> 10%*) when switching to data-recording
 mode, as low polling-thresholds will result in ldf files which are more "chopped up" and are much less efficient
 to write and read.
 

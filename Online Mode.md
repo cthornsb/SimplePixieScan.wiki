@@ -67,16 +67,18 @@ mode. The lower commands
 ```
    refresh [update]           - Set refresh frequency of online diagnostic plots (default=5000).
    list                       - List all plottable online histograms.
+   clear                      - Clear the canvas.
    zero [hist]                - Zero a histogram.
    set <pad> <hist> [ID]      - Set the histogram to draw to part of the canvas.
+   setopt <pad> [opt]         - Set (or un-set) the draw option for a displayed histogram.
    xlog <pad>                 - Toggle the x-axis log/linear scale of a specified histogram.
    ylog <pad>                 - Toggle the y-axis log/linear scale of a specified histogram.
    zlog <pad>                 - Toggle the z-axis log/linear scale of a specified histogram.
    xrange <pad> <min> <max>   - Set the x-axis range of a histogram displayed on the canvas.
    yrange <pad> <min> <max>   - Set the y-axis range of a histogram displayed on the canvas.
-   unzoom <pad> [x|y]        - Unzoom the x-axis, the y-axis, or both.
+   unzoom <pad> [x|y]         - Unzoom the x-axis, the y-axis, or both.
    range <pad> <xmin> <xmax> <ymin> <ymax>   - Set the range of the x and y axes.
-   draw <data|raw|stats> <expr> [gate] [opt] - Draw a histogram using TTree::Draw().
+   draw <data|raw|stats> [expr] [gate] [opt] - Draw a histogram using TTree::Draw().
 ```
 
 are used to control display of online histograms. These commands will be discussed in more detail
@@ -128,8 +130,8 @@ included after the histogram titles. These numbers indicate the channel IDs whic
 detector ID=2 or ID=3.
 
 We can set the histogram to a canvas pad by using the `set <pad> <hist> [ID]` command. The argument
-*pad* is the index (starting from zero) of the pad to set, *hist* is the histogram number (shown when
-we typed `list`), and *ID* is the detector ID (if applicable). I'll set the four pads to new histograms
+*pad* is the index (starting from zero) of the pad to set, *hist* is the histogram number shown when
+we typed `list`, and *ID* is the detector ID (if applicable). I'll set the four pads to new histograms
 using
 
 ```
@@ -166,10 +168,15 @@ the list shown earlier. Or, to reset all histograms, type `zero` with no argumen
 useful when scanning live data (using Poll2's shared-memory mode output stream), where you may want to
 see how changes effect the detector spectra without restarting the scan every time a change is made.
 
+The ROOT draw option (e.g. *COLZ*, *SURF*, etc) for a currently displayed histogram may be set using the 
+`setopt` command. The default option is *COLZ*, but it may be changed to any option known to ROOT (see 
+documentation for the [THistPainter class](https://root.cern/doc/master/classTHistPainter.html#HP01b)).
+Currently, the draw option may only be set for 2d histograms. 
+
 ### Interacting with the Canvas
 
 The user may interact with the online canvas as they would any other ROOT TCanvas. However, due to the 
-way simpleScan updates the canvas, user settings are cleared every time the it is refreshed. This includes
+way simpleScan updates the canvas, user settings are cleared every time it is refreshed. This includes
 any changes to the canvas pad properties using the editor or the drop down menus. A workaround for this is
 to simply stop the scan and edit the settings. This is useful, for example, if you wish to take a screenshot 
 of one of the histograms. Just note that all settings will be reset the next time the canvas is refreshed.
@@ -178,9 +185,8 @@ Currently, there are commands to set one of the three histogram axes to logarith
 well as zooming or un-zooming the range of one of the axes. 
 
 The commands `xlog`, `ylog`, and `zlog` take a canvas pad index as an argument and will toggle the logarithmic 
-axis of the histogram currently drawn on that pad either on or off. This change is persistent and will be 
-retained by that histogram even if you switch the pad to a different one. That is, the histogram will still 
-have that option set when you switch back to it.
+axis of the histogram currently drawn on that pad either on or off. This change is persistent to the histogram
+and will be retained by that histogram even if you switch the pad to a different one. 
 
 Similarly, the commands `xrange` and `yrange` take a pad index (as well an upper and lower limit) and will
 permanently set the user range of the histogram currently drawn on that pad. The command `range` may be used
